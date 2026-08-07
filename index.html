@@ -741,7 +741,7 @@ function activeCsv(rs){
     if(!sach) return; // ohne Konto keine Buchung (wird uebersprungen, wie im EXTF-Export)
     function row(konto,debit,credit){
       var c=[];for(var k=0;k<17;k++)c[k]="";
-      c[0]="ACH";                 // Journal-Kuerzel (Anschaffung/Allgemein) - anpassbar
+      c[0]="ALL";                 // Journal-Kuerzel (Anschaffung/Allgemein) - anpassbar
       c[1]="Taxora";              // Journalname
       c[2]=String(gid);           // Gruppen-ID: beide Zeilen einer Buchung teilen sie
       c[3]=datum;                 // Buchungsdatum
