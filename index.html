@@ -133,16 +133,8 @@ body.ro-pruefer .hideForPruefer{display:none!important}
     <div style="display:flex;align-items:center;gap:8px">
       <span id="userBadge" class="roBadge" style="display:none"></span>
       <button class="logoutBtn" id="logoutBtn" style="display:none">Abmelden</button>
-      <button class="gear" id="gear" title="Einstellungen">&#9881;</button>
     </div>
   </header>
-
-  <div class="keybar" id="keybar" style="display:none">
-    <div class="eyebrow a">Zugangscode</div>
-    <div style="color:var(--mut);font-size:12px;margin-top:10px">Einmalig eintragen. Wird nur auf diesem Gerät gespeichert.</div>
-    <input type="password" id="keyInput" placeholder="Zugangscode" />
-    <div class="btnrow"><button class="btn primary" id="keySave">Speichern</button><button class="btn ghost" id="keyClose">Schließen</button></div>
-  </div>
 
   <div class="row">
     <div class="f"><label>Mandant</label><select id="mandant"></select></div>
@@ -417,9 +409,10 @@ function belegOpenKeys(keys){
   });
 }
 
-$("gear").onclick=function(){var k=$("keybar");k.style.display=k.style.display==="none"?"block":"none";$("keyInput").value=localStorage.getItem(KEY)||""};
-$("keySave").onclick=function(){localStorage.setItem(KEY,$("keyInput").value.trim());$("keybar").style.display="none";showErr("")};
-$("keyClose").onclick=function(){$("keybar").style.display="none"};
+// Der gemeinsame Zugangscode ist abgeschafft (/extract nur noch per Login-Token, Backend seit 16.07.2026).
+// Der Eingabedialog war in v25-v27 wieder aufgetaucht; er hatte keine Funktion mehr, hat aber ein
+// Geheimnis im Geraet gespeichert. Falls noch ein alter Code im Speicher liegt: entfernen.
+try{localStorage.removeItem(KEY)}catch(e){}
 
 $("reportToggle").onclick=function(){var b=$("reportBox");b.style.display=b.style.display==="none"?"block":"none";$("reportMsg").textContent="";if(b.style.display==="block")$("reportText").focus()};
 $("reportCancel").onclick=function(){$("reportBox").style.display="none";$("reportText").value="";$("reportMsg").textContent=""};
@@ -715,7 +708,14 @@ $("csv").onclick=function(){saveOrShare("Taxora_"+state.mandant+"_"+state.jahr+"
    laeuft ueber die Automatikkonten.
    TEST-VEREINFACHUNG (Stand 08.2026): Wo bisher ein Kreditor stuende, buchen wir gegen
    ein Sachkonto (Bar -> Kasse 1000, sonst Bank 1200), damit keine Personenkonten in
-   Sage Active vorab angelegt sein muessen. Spaeter auf echte Kreditoren/Debitoren umstellen. */
+   Sage Active vorab angelegt sein muessen. Spaeter auf echte Kreditoren/Debitoren umstellen.
+   KORREKTUR 02.12.2026: Soll und Haben kommen jetzt aus der Buchung selbst (konto_soll an
+   konto_haben; bei EXTF-Kassenzeilen mit Kennzeichen "H" umgekehrt). Vorher wurde JEDE Zeile
+   als "Konto an Bank" exportiert: Einnahmen wurden dadurch zu "Bank an Bank" (Erloes fehlte),
+   Kassenimporte verloren ihr Gegenkonto. Nur Personenkonten (mehr Stellen als die
+   Sachkontenlaenge) und eine fehlende Gegenseite werden noch durch Bank/Kasse ersetzt.
+   Ergibt sich dadurch "Bank an Bank", wird die Zeile nicht exportiert, sondern gemeldet -
+   nichts verschwindet still. */
 function activeDate(d){
   // d kommt als "YYYY-MM-DD" -> "DD/MM/YYYY"
   if(!d) return "";
@@ -723,22 +723,30 @@ function activeDate(d){
   if(p.length!==3) return d;
   return p[2]+"/"+p[1]+"/"+p[0];
 }
-function activeCsv(rs){
+function activeKonto(k){return String(k==null?"":k).replace(/[^0-9]/g,"")}
+function activeCsv(rs,skl){
   var head=["Journal","Journal name","Identifier to group journal entry lines","Journal entry date","Ledger account code","Ledger account name","Third party code","Third party business name","Third party country","Third party identification type","Third party identification number","Third party EU VAT number","Document number","Document date","Journal entry description","Debit","Credit"];
   var lines=[head.join(";")];
-  var gid=0;
+  var gid=0,ersetzt=0,summe=0,skipped=[];
+  var sachLen=Number(skl)||4;
   rs.forEach(function(r){
-    gid++;
-    var betrag=Number(r.brutto)||0;
+    var betrag=Number(r.brutto);
     var datum=activeDate(r.belegdatum);
     var text=(r.buchungstext||r.lieferant||"").replace(/;/g," ").replace(/\r?\n/g," ");
     var docnr=(r.belegnummer||"").replace(/;/g," ");
-    // Gegenkonto: bar -> Kasse 1000, sonst Bank 1200. Quelle/Buchungstext als Hinweis.
+    var name=(r.belegdatum||"")+" "+(r.lieferant||r.buchungstext||"")+" "+(isFinite(betrag)?eur(betrag):"");
+    // Ersatz fuer Personenkonten / fehlende Gegenseite: bar -> Kasse 1000, sonst Bank 1200.
     var istBar=/bar|kasse/i.test((r.quelle||"")+" "+(r.buchungstext||""));
-    var gegen=istBar?"1000":"1200";
-    // Aufwandskonto = konto_soll (bei Ausgabe). Faellt es weg, nimm konto_haben.
-    var sach=(r.konto_soll||r.konto_haben||"").toString().replace(/[^0-9]/g,"");
-    if(!sach) return; // ohne Konto keine Buchung (wird uebersprungen, wie im EXTF-Export)
+    var ersatz=istBar?"1000":"1200";
+    var soll=activeKonto(r.konto_soll),haben=activeKonto(r.konto_haben),t;
+    if(String(r.sh||"").toUpperCase()==="H"){t=soll;soll=haben;haben=t;}
+    if(!isFinite(betrag)||betrag===0){skipped.push(name+" (kein Betrag)");return;}
+    if(betrag<0){t=soll;soll=haben;haben=t;betrag=-betrag;} // Gutschrift/Storno: Seiten tauschen
+    if(!soll&&!haben){skipped.push(name+" (kein Konto)");return;}
+    if(!soll||soll.length>sachLen){soll=ersatz;ersetzt++;}
+    if(!haben||haben.length>sachLen){haben=ersatz;ersetzt++;}
+    if(soll===haben){skipped.push(name+" (Soll = Haben = "+soll+")");return;}
+    gid++;summe+=betrag;
     function row(konto,debit,credit){
       var c=[];for(var k=0;k<17;k++)c[k]="";
       c[0]="ALL";                 // Journal-Kuerzel (Anschaffung/Allgemein) - anpassbar
@@ -754,16 +762,22 @@ function activeCsv(rs){
       return c.map(function(x){return String(x).indexOf(";")>=0?('"'+x+'"'):x;}).join(";");
     }
     var b=betrag.toFixed(2);
-    // Ausgabe: Aufwandskonto im Soll, Gegenkonto (Bank/Kasse) im Haben.
-    lines.push(row(sach,b,"0"));
-    lines.push(row(gegen,"0",b));
+    lines.push(row(soll,b,"0"));
+    lines.push(row(haben,"0",b));
   });
-  return lines.join("\r\n");
+  return {text:lines.join("\r\n"),anzahl:gid,summe:summe,ersetzt:ersetzt,skipped:skipped};
 }
 $("csvActive").onclick=function(){
   var rs=rows();
   if(!rs.length){alert("Keine Buchungen im gewählten Zeitraum für "+mObj().name+".");return;}
-  saveOrShare("SageActive_"+state.mandant+"_"+state.jahr+"_"+String(state.monat+1).padStart(2,"0")+".csv", activeCsv(rs), "text/csv");
+  var cfg=extfLoadCfg();
+  var a=activeCsv(rs,cfg.skl);
+  if(!a.anzahl){alert("Keine exportierbare Buchung.\n\nNicht exportiert:\n- "+a.skipped.join("\n- "));return;}
+  saveOrShare("SageActive_"+state.mandant+"_"+state.jahr+"_"+String(state.monat+1).padStart(2,"0")+".csv", a.text, "text/csv");
+  var msg="Sage Active CSV: "+a.anzahl+" Buchungen ("+(a.anzahl*2)+" Zeilen), Summe "+eur(a.summe)+" €.";
+  if(a.ersetzt)msg+="\n"+a.ersetzt+"× Personenkonto oder fehlende Gegenseite durch Bank 1200 / Kasse 1000 ersetzt (Testvereinfachung).";
+  if(a.skipped.length)msg+="\n\nNICHT exportiert ("+a.skipped.length+"), bitte prüfen:\n- "+a.skipped.slice(0,15).join("\n- ")+(a.skipped.length>15?"\n- …":"");
+  alert(msg);
 };
 $("toggleAll").onclick=function(){state.filterAll=!state.filterAll;renderJournal()};
 
