@@ -110,6 +110,82 @@ tfoot td{color:var(--goldText);font-weight:700;border:none;padding-top:13px;font
 .roBadge{font-family:var(--mono);font-size:11px;color:var(--goldText);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
 .logoutBtn{background:var(--surface);border:1px solid var(--line);color:var(--mut);border-radius:9px;padding:7px 12px;font-size:12px;cursor:pointer;font-family:inherit}
 body.ro-pruefer .hideForPruefer{display:none!important}
+
+/* ===== Design „Kontor“ (08.12.2026): ruhiger, flacher, seriöser =====
+   Prinzipien: Weiß auf kühlem Papiergrau, Tinte statt Gold für Text, Grün als einzige
+   Handlungsfarbe, Gold nur noch im Signet. Keine Verläufe, keine Schatten, kleine Radien,
+   Zahlen tabellarisch in der Systemschrift. */
+:root{
+  --bg:#ECEFEB;--surface:#FFFFFF;--surface2:#F5F7F4;--line:#D9DFD8;--line2:#E8ECE7;
+  --ink:#15231C;--mut:#5E6B63;
+  --gold:#1F5A43;--gold2:#2B6E53;--goldText:#1F4A3A;
+  --dark:#0E2E22;--red:#9B2C2C;--green:#2E6B4A;--amber:#8A6A1F;--signet:#C29A4A;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:var(--sans);
+}
+body{font-size:15px;line-height:1.45;font-feature-settings:"tnum" 1,"lnum" 1}
+.wrap{max-width:1080px;padding:max(14px,env(safe-area-inset-top)) 20px 56px}
+header{flex-direction:row;justify-content:space-between;align-items:center;text-align:left;gap:12px;padding:6px 0 14px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{flex-direction:row;align-items:center;gap:11px}
+.glyph{width:34px;height:34px;border-radius:8px;font-size:22px;background:var(--dark);color:var(--signet);box-shadow:none}
+.word{font-size:21px;letter-spacing:.01em;background:none;-webkit-text-fill-color:var(--dark);color:var(--dark)}
+.tagline{font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:0;margin-top:0;color:var(--mut)}
+.roBadge{font-family:var(--sans);font-size:12px;color:var(--mut);background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
+.logoutBtn,.gear{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 11px;font-size:13px}
+.gear{color:var(--mut)}
+.f label,.fld label,#loginOverlay label{font-size:12px;letter-spacing:0;text-transform:none;color:var(--mut);font-weight:500;margin-bottom:6px}
+select,input[type=text],input[type=password],input[type=date],textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;color:var(--ink)}
+select:focus,input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(31,90,67,.14)}
+.row{gap:12px;margin-bottom:18px}
+.card,.keybar{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:none}
+.eyebrow{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.005em;color:var(--ink);border:none;padding:0;margin-bottom:14px}
+.draftHead{border-bottom:1px solid var(--line2);padding-bottom:12px}
+.bk .bkhead .lbl{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink)}
+.bk{border-top:1px solid var(--line2)}
+.btn{border-radius:8px;padding:10px 16px;font-size:14px;font-weight:600;line-height:1.2;transition:background-color .12s,border-color .12s}
+.btn.primary,.btn.gold{background:var(--dark);color:#fff;border:1px solid var(--dark)}
+.btn.primary:hover,.btn.gold:hover{background:#174535}
+.btn.primary:active,.btn.gold:active{filter:none;background:#0A241A}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.ghost:hover{border-color:#B9C3B8;background:var(--surface2)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn:focus-visible,.logoutBtn:focus-visible,.gear:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* nur eine Hauptaktion je Bereich: Nebenexporte werden zurückhaltend */
+#awCsv,#archZip,.jBtns .btn.gold:not(#extfExport){background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500}
+#festBtn{color:var(--red);border-color:#E3C9C9}
+.chk{font-size:13px}
+.chk input{accent-color:var(--dark)}
+table{font-family:var(--sans);font-size:13px}
+th{color:var(--mut);font-weight:500;font-size:12px;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line2)}
+tbody tr:hover td{background:var(--surface2)}
+tfoot td{color:var(--ink);font-weight:600}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:6px;font-size:12px}
+.empty{border:none;background:var(--surface2);border-radius:10px;color:var(--mut);padding:28px 16px}
+.periodBadge{color:var(--ink);background:var(--surface2);border:1px solid var(--line2);border-radius:8px;font-weight:500}
+.conf,.summe{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.summe{font-weight:600}
+.hinweis{font-style:normal;color:var(--amber);font-size:13px;border-left:2px solid var(--signet);padding:2px 0 2px 10px}
+.foot{font-size:12px;line-height:1.6}
+.toast{background:var(--dark);color:#fff;border:none;border-radius:10px;box-shadow:0 6px 20px rgba(14,46,34,.25)}
+.thumb img{border-radius:6px}
+video,.still{border-radius:10px}
+.guide .frame{border-color:var(--signet)}
+#loginOverlay .lbox{border-radius:14px;box-shadow:0 1px 2px rgba(14,46,34,.06);padding:28px}
+#loginOverlay .lword{color:var(--dark)}
+#loginBtn{background:var(--dark);border-radius:8px;font-size:15px}
+@media(max-width:560px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .card{padding:16px}
+  .word{font-size:19px}
+  .glyph{width:30px;height:30px;font-size:19px}
+  .tagline{display:none}
+  select,input[type=text],input[type=password],input[type=date],textarea{font-size:16px} /* verhindert iOS-Zoom */
+  .roBadge{display:none!important}
+}
+@media(max-width:560px){.row{grid-template-columns:1fr 1fr}.row .f:first-child{grid-column:1 / -1}}
+.capHint,.small{font-style:normal!important;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -128,7 +204,7 @@ body.ro-pruefer .hideForPruefer{display:none!important}
   <header>
     <div class="brand">
       <span class="glyph">T</span>
-      <div><div class="word">Taxora</div><div class="tagline">Belege · Buchhaltung · Export</div></div>
+      <div><div class="word">Taxora</div><div class="tagline">Belege erfassen, kontieren, an den Steuerberater übergeben</div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="userBadge" class="roBadge" style="display:none"></span>
@@ -591,7 +667,7 @@ function renderCapture(){
     var v=$("video");if(stream){v.srcObject=stream;v.play().catch(function(){})}
     $("snap").onclick=capture;$("camDone").onclick=stopCam;
   }else{
-    var inner='<div class="btnrow"><button class="btn primary" id="scanBtn">Dokument scannen</button><button class="btn ghost" id="photoBtn">Foto aufnehmen</button><button class="btn ghost" id="fileBtn">Datei wählen</button><button class="btn ghost" id="manual">Manuell erfassen</button> '+enhChk+'</div><div style="color:var(--mut);font-size:11.5px;margin-top:9px;font-style:italic">Beste Qualität: „Dokument scannen" → im iOS-Menü „Dokumente scannen" wählen (automatischer Zuschnitt &amp; Entzerrung, mehrseitig möglich). „Datei wählen": eine Datei = ein Beleg; mehrere Dateien auf einmal = werden automatisch nacheinander ausgelesen.</div>';
+    var inner='<div class="btnrow"><button class="btn primary" id="scanBtn">Dokument scannen</button><button class="btn ghost" id="photoBtn">Foto aufnehmen</button><button class="btn ghost" id="fileBtn">Datei wählen</button><button class="btn ghost" id="manual">Manuell erfassen</button> '+enhChk+'</div><div style="color:var(--mut);font-size:12.5px;margin-top:10px;line-height:1.5">Beste Qualität: „Dokument scannen" → im iOS-Menü „Dokumente scannen" wählen (automatischer Zuschnitt &amp; Entzerrung, mehrseitig möglich). „Datei wählen": eine Datei = ein Beleg; mehrere Dateien auf einmal = werden automatisch nacheinander ausgelesen.</div>';
     if(state.pages.length||state.pdf){
       var thumbs=state.pages.map(function(p,i){return '<div class="thumb"><img src="'+p+'"/><button data-i="'+i+'">×</button></div>'}).join("");
       var pdfT=state.pdf?'<div class="thumb"><div style="height:84px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:11px;color:var(--mut)">PDF</div><button data-pdf="1">×</button></div>':"";
