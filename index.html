@@ -186,6 +186,107 @@ video,.still{border-radius:10px}
 @media(max-width:560px){.row{grid-template-columns:1fr 1fr}.row .f:first-child{grid-column:1 / -1}}
 .capHint,.small{font-style:normal!important;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* ===== App-Aufbau (08.12.2026): Bereiche statt einer langen Seite =====
+   iPhone: Leiste unten (Erfassen, Journal, Auswertung, Mehr). Desktop: Leiste links.
+   Mandant/Monat/Jahr als eine Kontextleiste oben, Journal auf dem iPhone als Liste. */
+.tabbar{display:none}
+body.app .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+.tabbar .tbBrand{display:none}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--mut);font:500 11px/1.2 var(--sans);padding:6px 4px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabbar button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="page"]{color:var(--goldText);font-weight:600}
+.tabbar button[aria-current="page"] svg{stroke-width:2}
+.tabbar button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+body.app .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body.app:not(.t-erfassen) [data-tab="erfassen"],
+body.app:not(.t-journal) [data-tab="journal"],
+body.app:not(.t-auswertung) [data-tab="auswertung"],
+body.app:not(.t-mehr) [data-tab="mehr"]{display:none!important}
+body.ro-pruefer .tabbar [data-go="erfassen"]{display:none}
+
+/* Kontextleiste */
+body.app .row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:16px}
+body.app .row .f{min-width:0;position:relative}
+body.app .row .f:first-child{grid-column:auto}
+body.app .row .f+.f{border-left:1px solid var(--line2)}
+body.app .row .f label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.app.t-mehr .row{display:none}
+body.app .row select{border:none;background-color:transparent;box-shadow:none;padding:10px 6px 10px 12px;font-weight:600;color:var(--ink);text-overflow:ellipsis}
+body.app .row select:focus{box-shadow:inset 0 0 0 2px rgba(182,138,54,.35);border-radius:9px}
+
+#journal .stg{font-size:13px;padding:5px 26px 5px 10px;border-radius:999px;width:auto;background-color:var(--surface2)}
+
+/* Monatsüberblick */
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+.kpi div{padding:12px 14px}
+.kpi div+div{border-left:1px solid var(--line2)}
+.kpi b{display:block;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi span{font-size:12px;color:var(--mut)}
+.kpi .warn b{color:var(--red)}
+
+/* Erfassen */
+body.app #capture>.btnrow:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.app #scanBtn{grid-column:1/-1;min-height:54px;font-size:16px}
+body.app #photoBtn,body.app #fileBtn,body.app #manual{min-height:46px;padding:10px 6px}
+body.app #capture>.btnrow:first-child .chk{grid-column:1/-1;margin-top:2px}
+body.app #capture>.btnrow:first-child+div{font-size:12px!important;line-height:1.5!important}
+
+/* Mehr */
+.konto{display:flex;align-items:center;gap:12px}
+.konto .av{width:42px;height:42px;border-radius:50%;background:var(--dark);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;flex:none}
+.konto .nm{font-weight:600;color:var(--ink)}
+.konto .ml{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.mehrBtns{display:grid;gap:10px;margin-top:16px}
+
+@media(max-width:700px){
+  body.app header{margin-bottom:14px;padding-bottom:10px}
+  body.app header .logoutBtn,body.app header .gear{display:none!important}
+  body.app #journal .scroll{overflow:visible}
+  body.app #journal table,body.app #journal tbody,body.app #journal tfoot{display:block}
+  body.app #journal thead{display:none}
+  body.app #journal tbody>tr:not(.detailrow){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"lief lief brutto" "datum beleg netto" "konto gegen status" "akt akt akt";column-gap:10px;row-gap:3px;padding:13px 2px;border-bottom:1px solid var(--line2)}
+  body.app #journal tbody>tr>td{border:none;padding:0;white-space:normal;max-width:none!important;background:none!important}
+  body.app #journal tbody>tr>td:nth-child(1){grid-area:datum;font-size:12px;color:var(--mut)}
+  body.app #journal tbody>tr>td:nth-child(2){grid-area:beleg;font-size:12px}
+  body.app #journal tbody>tr>td:nth-child(3){grid-area:lief;font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.app #journal tbody>tr>td:nth-child(4){grid-area:brutto;font-size:15px;font-weight:600;text-align:right}
+  body.app #journal tbody>tr>td:nth-child(4)::after{content:" €"}
+  body.app #journal tbody>tr>td:nth-child(5){display:none}
+  body.app #journal tbody>tr>td:nth-child(6){grid-area:netto;font-size:12px;color:var(--mut);text-align:right}
+  body.app #journal tbody>tr>td:nth-child(6)::before{content:"netto "}
+  body.app #journal tbody>tr>td:nth-child(7){grid-area:konto;font-size:12px;color:var(--mut)}
+  body.app #journal tbody>tr>td:nth-child(7)::before{content:"Konto "}
+  body.app #journal tbody>tr>td:nth-child(8){grid-area:gegen;font-size:12px;color:var(--mut)}
+  body.app #journal tbody>tr>td:nth-child(8)::before{content:"an "}
+  body.app #journal tbody>tr>td:nth-child(9){grid-area:status;text-align:right}
+  body.app #journal .stg{font-size:16px;padding:2px 26px 2px 10px;border-radius:999px;background-color:var(--surface2);border:1px solid var(--line);width:auto;height:30px;transform:scale(.82);transform-origin:right center}
+  body.app #journal tbody>tr>td:nth-child(10){grid-area:akt;display:flex;justify-content:flex-end;gap:4px}
+  body.app #journal tbody>tr>td:nth-child(10):empty{display:none}
+  body.app #journal tr.detailrow{display:block}
+  body.app #journal tr.detailrow>td{display:block;overflow-x:auto}
+  body.app #journal tfoot tr{display:flex;justify-content:space-between;padding-top:12px}
+  body.app #journal tfoot td{padding:0}
+  body.app #journal tfoot td:nth-child(n+3){display:none}
+  body.app #journal tfoot td:nth-child(2)::after{content:" €"}
+  body.app .jHead{flex-direction:column;align-items:stretch}
+  body.app .jBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  body.app .jBtns .btn{width:100%}
+  body.app #extfExport{grid-column:1/-1;order:-1;min-height:46px;font-size:14px}
+  body.app #awTyp,body.app #awPeriode{order:-2;width:100%;font-size:16px!important;padding:9px 10px!important}
+  body.app .foot{margin-top:8px}
+}
+@media(min-width:900px){
+  body.app .tabbar{top:0;bottom:0;right:auto;width:224px;flex-direction:column;justify-content:flex-start;gap:4px;padding:22px 14px;border-top:none;border-right:1px solid var(--line)}
+  body.app .tabbar .tbBrand{display:flex;align-items:center;gap:10px;padding:0 10px 22px}
+  body.app .tabbar .tbBrand .word{font-size:21px}
+  body.app .tabbar button{flex:none;flex-direction:row;gap:12px;font-size:14px;padding:10px 12px;justify-content:flex-start}
+  body.app .tabbar button[aria-current="page"]{background:var(--surface2);box-shadow:inset 3px 0 0 var(--gold)}
+  body.app .tabbar button svg{width:20px;height:20px}
+  body.app .wrap{margin-left:224px;max-width:1000px;padding-left:36px;padding-right:36px;padding-bottom:56px}
+  body.app header .brand{visibility:hidden}
+  body.app header{border-bottom:none;margin-bottom:6px;padding-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -1367,6 +1468,90 @@ $("logoutBtn").onclick=logout;
 (function(){var pr=$("protRefresh");if(pr)pr.onclick=loadProtokoll;})();
 
 checkSession();
+</script>
+<script>
+/* App-Aufbau: Bereiche + Navigation. Nur Darstellung, keine Änderung an Daten oder Abläufen. */
+(function(){
+  "use strict";
+  function $(i){return document.getElementById(i)}
+  var IC={
+    erfassen:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 10h8M8 14h5"/>',
+    journal:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.6"/>',
+    auswertung:'<path d="M3 20h18M6.5 16v-5M11.5 16V6M16.5 16v-8"/>',
+    mehr:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/>'
+  };
+  var TABS=[["erfassen","Erfassen"],["journal","Journal"],["auswertung","Auswertung"],["mehr","Konto"]];
+  function card(id){var e=$(id);return e?(e.closest(".card")||e):null}
+  function mark(el,t){if(el)el.setAttribute("data-tab",t)}
+
+  // Bereiche zuordnen
+  ["captureCard","batchCard","draftCard"].forEach(function(i){mark($(i),"erfassen")});
+  mark(card("journal"),"journal");
+  mark(card("auswertung"),"auswertung");
+  mark($("protokollCard"),"mehr");mark($("keybar"),"mehr");
+  mark(document.querySelector(".foot"),"mehr");mark(document.querySelector(".report"),"mehr");
+
+  // Monatsüberblick
+  var kpi=document.createElement("section");kpi.className="kpi";kpi.setAttribute("data-tab","erfassen");
+  kpi.innerHTML='<div><b id="kBel">0</b><span>Belege</span></div><div id="kOffW"><b id="kOff">0</b><span>offen</span></div><div><b id="kSum">0,00</b><span>Brutto €</span></div>';
+  var cap=$("captureCard");cap.parentNode.insertBefore(kpi,cap);
+
+  // Konto-Bereich
+  var mehr=document.createElement("section");mehr.className="card";mehr.setAttribute("data-tab","mehr");
+  mehr.innerHTML='<div class="konto"><div class="av" id="kAv">–</div><div style="min-width:0"><div class="nm" id="kNm"></div><div class="ml" id="kMl"></div></div></div>'+
+    '<div class="mehrBtns"><button class="btn ghost" id="mCode" style="display:none">Zugangscode</button><button class="btn ghost" id="mOut">Abmelden</button></div>';
+  var kb=$("keybar");kb.parentNode.insertBefore(mehr,kb);
+  $("mOut").onclick=function(){$("logoutBtn").click()};
+  $("mCode").onclick=function(){$("gear").click()};
+
+  // Navigation
+  var nav=document.createElement("nav");nav.className="tabbar";nav.setAttribute("aria-label","Bereiche");
+  nav.innerHTML='<div class="tbBrand"><span class="glyph">T</span><span class="word">Taxora</span></div>'+TABS.map(function(t){
+    return '<button type="button" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t[0]]+'</svg><span>'+t[1]+'</span></button>'}).join("");
+  document.body.appendChild(nav);
+
+  var cur="erfassen";
+  function go(t,keepScroll){
+    if(t==="erfassen"&&document.body.classList.contains("ro-pruefer"))t="journal";
+    cur=t;
+    TABS.forEach(function(x){document.body.classList.toggle("t-"+x[0],x[0]===t)});
+    Array.prototype.forEach.call(nav.querySelectorAll("button"),function(b){if(b.dataset.go===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+    if(t==="mehr")konto();
+    try{localStorage.setItem("taxora_tab",t)}catch(e){}
+    if(!keepScroll)window.scrollTo(0,0);
+  }
+  Array.prototype.forEach.call(nav.querySelectorAll("button"),function(b){b.onclick=function(){go(b.dataset.go)}});
+  document.body.classList.add("app");
+  var start="erfassen";try{start=localStorage.getItem("taxora_tab")||"erfassen"}catch(e){}
+  go(start,true);
+  // Rolle kommt nach der Anmeldung: Prüfer/Steuerberater landen im Journal
+  new MutationObserver(function(){if(cur==="erfassen"&&document.body.classList.contains("ro-pruefer"))go("journal",true)}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  // Neuer Buchungsvorschlag -> Bereich Erfassen zeigen
+  var dc=$("draftCard");if(dc)new MutationObserver(function(){if(dc.style.display!=="none"&&cur!=="erfassen")go("erfassen")}).observe(dc,{attributes:true,attributeFilter:["style"]});
+
+  function konto(){
+    var u=(typeof state!=="undefined"&&state.user)||{};
+    var nm=u.name||u.email||"";
+    $("kNm").textContent=nm;
+    $("kMl").textContent=(u.email||"")+(u.rolle&&typeof ROLLE_LABEL!=="undefined"?" · "+(ROLLE_LABEL[u.rolle]||u.rolle):"");
+    $("kAv").textContent=nm?nm.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join(""):"–";
+    var g=$("gear");$("mCode").style.display=(g&&g.style.display!=="none")?"block":"none";
+  }
+
+  function kennzahlen(){
+    if(typeof state==="undefined")return;
+    var rs=state.journal.filter(function(r){return r.mandant===state.mandant&&r.jahr===state.jahr&&r.monat===state.monat});
+    var g={},offen=0,sum=0;
+    rs.forEach(function(r){var k=r.belegId||("__"+r.id);if(!g[k]){g[k]=1;if((r.status||"offen")==="offen")offen++;}sum+=Number(r.brutto)||0});
+    $("kBel").textContent=Object.keys(g).length;$("kOff").textContent=offen;$("kSum").textContent=eur(sum);
+    $("kOffW").className=offen?"warn":"";
+  }
+  // Auswertung folgt dem Monat der Kontextleiste
+  $("monat").addEventListener("change",function(e){var v=String(e.target.value);setTimeout(function(){if($("awTyp").value==="monat"){$("awPeriode").value=v;try{renderAuswertung()}catch(x){}}},0)});
+  if(typeof renderJournal==="function"){var _rj=renderJournal;renderJournal=function(){_rj.apply(this,arguments);kennzahlen()}}
+  if(typeof renderCapture==="function"){var _rc=renderCapture;renderCapture=function(){_rc.apply(this,arguments);var t=$("captureTitle");if(t)t.textContent="Beleg erfassen"}}
+  try{renderCapture();kennzahlen()}catch(e){}
+})();
 </script>
 </body>
 </html>
