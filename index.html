@@ -111,15 +111,15 @@ tfoot td{color:var(--goldText);font-weight:700;border:none;padding-top:13px;font
 .logoutBtn{background:var(--surface);border:1px solid var(--line);color:var(--mut);border-radius:9px;padding:7px 12px;font-size:12px;cursor:pointer;font-family:inherit}
 body.ro-pruefer .hideForPruefer{display:none!important}
 
-/* ===== Design „Kontor“ (08.12.2026): ruhiger, flacher, seriöser =====
-   Prinzipien: Weiß auf kühlem Papiergrau, Tinte statt Gold für Text, Grün als einzige
-   Handlungsfarbe, Gold nur noch im Signet. Keine Verläufe, keine Schatten, kleine Radien,
-   Zahlen tabellarisch in der Systemschrift. */
+/* ===== Design „Kontor“ (08.12.2026): ruhiger, flacher, übersichtlicher =====
+   Farben: die ursprüngliche Taxora-Palette (Pergament, Gold, Tannengrün).
+   Aufbau: kompakte Kopfzeile, flache Karten, eine Hauptaktion je Bereich,
+   Zahlen tabellarisch in der Systemschrift, iPhone-Eingaben ohne Zoom. */
 :root{
-  --bg:#ECEFEB;--surface:#FFFFFF;--surface2:#F5F7F4;--line:#D9DFD8;--line2:#E8ECE7;
-  --ink:#15231C;--mut:#5E6B63;
-  --gold:#1F5A43;--gold2:#2B6E53;--goldText:#1F4A3A;
-  --dark:#0E2E22;--red:#9B2C2C;--green:#2E6B4A;--amber:#8A6A1F;--signet:#C29A4A;
+  --bg:#E9E0CC;--surface:#F6EFDF;--surface2:#FBF6EA;--line:#D9CDB0;--line2:#E6DCC4;
+  --ink:#2A2118;--mut:#7A6B52;
+  --gold:#B68A36;--gold2:#C9A24E;--goldText:#8A6619;
+  --dark:#0B2119;--red:#A8392F;--green:#3D6B3A;--amber:#8A6619;--signet:#C9A24E;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:var(--sans);
 }
@@ -128,52 +128,52 @@ body{font-size:15px;line-height:1.45;font-feature-settings:"tnum" 1,"lnum" 1}
 header{flex-direction:row;justify-content:space-between;align-items:center;text-align:left;gap:12px;padding:6px 0 14px;margin-bottom:22px;border-bottom:1px solid var(--line)}
 .brand{flex-direction:row;align-items:center;gap:11px}
 .glyph{width:34px;height:34px;border-radius:8px;font-size:22px;background:var(--dark);color:var(--signet);box-shadow:none}
-.word{font-size:21px;letter-spacing:.01em;background:none;-webkit-text-fill-color:var(--dark);color:var(--dark)}
+.word{font-size:21px;letter-spacing:.02em;color:var(--goldText);background:linear-gradient(180deg,#D2AC57,#9A7522);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .tagline{font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:0;margin-top:0;color:var(--mut)}
 .roBadge{font-family:var(--sans);font-size:12px;color:var(--mut);background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
-.logoutBtn,.gear{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 11px;font-size:13px}
-.gear{color:var(--mut)}
-.f label,.fld label,#loginOverlay label{font-size:12px;letter-spacing:0;text-transform:none;color:var(--mut);font-weight:500;margin-bottom:6px}
-select,input[type=text],input[type=password],input[type=date],textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;color:var(--ink)}
-select:focus,input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(31,90,67,.14)}
+.logoutBtn,.gear{background:var(--surface2);border:1px solid var(--line);color:var(--goldText);border-radius:8px;padding:6px 11px;font-size:13px}
+.gear{color:var(--goldText)}
+.f label,.fld label,#loginOverlay label{font-size:12px;letter-spacing:0;text-transform:none;color:var(--goldText);font-weight:600;margin-bottom:6px}
+select,input[type=text],input[type=password],input[type=date],textarea{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;color:var(--ink)}
+select:focus,input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(182,138,54,.18)}
 .row{gap:12px;margin-bottom:18px}
 .card,.keybar{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:none}
-.eyebrow{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.005em;color:var(--ink);border:none;padding:0;margin-bottom:14px}
+.eyebrow{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.005em;color:var(--goldText);border:none;padding:0;margin-bottom:14px}
 .draftHead{border-bottom:1px solid var(--line2);padding-bottom:12px}
-.bk .bkhead .lbl{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink)}
+.bk .bkhead .lbl{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--goldText)}
 .bk{border-top:1px solid var(--line2)}
 .btn{border-radius:8px;padding:10px 16px;font-size:14px;font-weight:600;line-height:1.2;transition:background-color .12s,border-color .12s}
-.btn.primary,.btn.gold{background:var(--dark);color:#fff;border:1px solid var(--dark)}
-.btn.primary:hover,.btn.gold:hover{background:#174535}
-.btn.primary:active,.btn.gold:active{filter:none;background:#0A241A}
-.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500}
-.btn.ghost:hover{border-color:#B9C3B8;background:var(--surface2)}
+.btn.primary,.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231A08;border:1px solid #A97F2E}
+.btn.primary:hover,.btn.gold:hover{filter:brightness(1.04)}
+.btn.primary:active,.btn.gold:active{filter:brightness(.95)}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.ghost:hover{border-color:#C4B48F;background:#FFFBF2}
 .btn.sm{padding:7px 12px;font-size:13px}
 .btn:focus-visible,.logoutBtn:focus-visible,.gear:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* nur eine Hauptaktion je Bereich: Nebenexporte werden zurückhaltend */
-#awCsv,#archZip,.jBtns .btn.gold:not(#extfExport){background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500}
-#festBtn{color:var(--red);border-color:#E3C9C9}
+#awCsv,#archZip,.jBtns .btn.gold:not(#extfExport){background:var(--surface2);color:var(--ink);border:1px solid var(--line);font-weight:500}
+#festBtn{color:var(--red);border-color:#DDB8A8}
 .chk{font-size:13px}
-.chk input{accent-color:var(--dark)}
+.chk input{accent-color:var(--gold)}
 table{font-family:var(--sans);font-size:13px}
-th{color:var(--mut);font-weight:500;font-size:12px;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--goldText);font-weight:600;font-size:12px;padding:8px;border-bottom:1px solid var(--line)}
 td{padding:10px 8px;border-bottom:1px solid var(--line2)}
 tbody tr:hover td{background:var(--surface2)}
-tfoot td{color:var(--ink);font-weight:600}
-.st{background:var(--surface);border:1px solid var(--line);border-radius:6px;font-size:12px}
+tfoot td{color:var(--goldText);font-weight:700}
+.st{background:var(--surface2);border:1px solid var(--line);border-radius:6px;font-size:12px}
 .empty{border:none;background:var(--surface2);border-radius:10px;color:var(--mut);padding:28px 16px}
 .periodBadge{color:var(--ink);background:var(--surface2);border:1px solid var(--line2);border-radius:8px;font-weight:500}
 .conf,.summe{font-family:var(--sans);font-variant-numeric:tabular-nums}
 .summe{font-weight:600}
-.hinweis{font-style:normal;color:var(--amber);font-size:13px;border-left:2px solid var(--signet);padding:2px 0 2px 10px}
+.hinweis{font-style:normal;color:var(--goldText);font-size:13px;border-left:2px solid var(--signet);padding:2px 0 2px 10px}
 .foot{font-size:12px;line-height:1.6}
-.toast{background:var(--dark);color:#fff;border:none;border-radius:10px;box-shadow:0 6px 20px rgba(14,46,34,.25)}
+.toast{background:var(--dark);color:var(--gold2);border:1px solid rgba(201,162,78,.5);border-radius:10px;box-shadow:0 6px 20px rgba(11,33,25,.28)}
 .thumb img{border-radius:6px}
 video,.still{border-radius:10px}
 .guide .frame{border-color:var(--signet)}
-#loginOverlay .lbox{border-radius:14px;box-shadow:0 1px 2px rgba(14,46,34,.06);padding:28px}
-#loginOverlay .lword{color:var(--dark)}
-#loginBtn{background:var(--dark);border-radius:8px;font-size:15px}
+#loginOverlay .lbox{border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(70,50,15,.08);padding:28px}
+#loginOverlay .lword{color:var(--goldText)}
+#loginBtn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231A08;border:1px solid #A97F2E;border-radius:8px;font-size:15px}
 @media(max-width:560px){
   .wrap{padding-left:14px;padding-right:14px}
   .card{padding:16px}
