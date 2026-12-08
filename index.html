@@ -182,6 +182,7 @@ body.ro-pruefer .hideForPruefer{display:none!important}
         <button class="btn ghost sm" id="extfEdit" title="Berater- und Mandantennummer ändern">Nummern ändern</button>
         <button class="btn gold sm" id="archZip" title="Originale + EXTF-Stapel dieser Periode als ZIP">Periode archivieren (ZIP)</button>
         <button class="btn ghost sm" id="archDir" title="Zielordner auf dem Mini-PC festlegen (einmalig)">Archiv-Ordner wählen</button>
+        <button class="btn ghost sm" id="festBtn" style="display:none" title="Gewählten Monat unveränderlich festschreiben (GoBD). Korrekturen danach nur per Storno.">Monat festschreiben</button>
       </div>
     </div>
     <div id="auswertung"></div>
@@ -651,7 +652,7 @@ function renderJournal(){
   $("toggleAll").textContent=state.filterAll?"Nur dieser Monat":"Alle anzeigen";
   var j=$("journal");
   if(!rs.length){j.innerHTML='<div class="empty">Noch keine Buchungen für '+mObj().name+", "+MONATE[state.monat]+" "+state.jahr+'. Scanne oben einen Beleg.</div>';return}
-  var canDl=(state.user&&(state.user.rolle==="inhaber"||state.user.rolle==="pruefer"));
+  var canDl=(state.user&&(state.user.rolle==="inhaber"||state.user.rolle==="pruefer"||state.user.rolle==="steuerberater"));
   var canEdit=(state.user&&(state.user.rolle==="inhaber"||state.user.rolle==="erfasser"));
   // Nach Beleg gruppieren: mehrere Buchungszeilen eines Belegs -> EINE Journalzeile (aufklappbar).
   var groups=[],gidx={};
@@ -1050,6 +1051,14 @@ async function archivePeriode(){
   catch(e){ downloadBytes(fname,zip) }
   alert("Archiviert: "+fetched+" Original-Datei(en)"+(cfg?" + EXTF-Stapel":"")+" — "+(dir?("im Ordner abgelegt: "+fname):("heruntergeladen: "+fname)));
 }
+$("festBtn").onclick=function(){
+  var m=mObj(),jahr=state.jahr,monat=state.monat;
+  if(!confirm("„"+MONATE[monat]+" "+jahr+"“ für "+m.name+" festschreiben?\n\nDanach kann in diesem Monat nichts mehr gebucht, geändert oder gelöscht werden. Korrekturen nur noch per Storno in einem offenen Monat. Das lässt sich NICHT rückgängig machen."))return;
+  fetch(API_BASE+"/perioden/festschreiben",{method:"POST",headers:authHeaders(),body:JSON.stringify({mandant_id:state.mandant,jahr:jahr,monat:monat})})
+    .then(function(r){return r.json().catch(function(){return null})})
+    .then(function(d){if(!d||!d.ok){alert((d&&d.error)||"Festschreibung fehlgeschlagen.");return}alert("Festgeschrieben: "+d.anzahl_buchungen+" Buchung(en).\nPrüfsumme: "+d.pruefsumme);loadProtokoll();})
+    .catch(function(e){alert("Netzfehler: "+(e&&e.message?e.message:e))});
+};
 $("archZip").onclick=function(){archivePeriode().catch(function(e){alert("Archivieren fehlgeschlagen: "+(e&&e.message?e.message:e))})};
 (function(){var ad=$("archDir");if(!ad)return;if(!fsaSupported()){ad.style.display="none";return}ad.onclick=function(){pickArchivFolder().then(function(){alert("Zielordner gemerkt. Künftige Archivierungen landen direkt dort — ohne Speichern-Dialog.")}).catch(function(){})}})();
 $("extfExport").onclick=function(){
@@ -1177,7 +1186,7 @@ function renderAll(){renderCapture();renderDraft();renderBatch();renderJournal()
 
 // ===== Login / Rollen =====
 var TKEY="taxora_token";
-var ROLLE_LABEL={inhaber:"Inhaber",erfasser:"Erfasser",pruefer:"Prüfer"};
+var ROLLE_LABEL={inhaber:"Inhaber",erfasser:"Erfasser",pruefer:"Prüfer",steuerberater:"Steuerberater"};
 function getToken(){try{return localStorage.getItem(TKEY)||""}catch(e){return ""}}
 function setToken(t){try{if(t)localStorage.setItem(TKEY,t);else localStorage.removeItem(TKEY)}catch(e){}}
 function authHeaders(extra){var h=Object.assign({"content-type":"application/json"},extra||{});var t=getToken();if(t)h["authorization"]="Bearer "+t;return h}
@@ -1197,7 +1206,8 @@ function applyRole(){
   var lo=$("logoutBtn");if(lo)lo.style.display="inline-block";
   var g=$("gear");if(g)g.style.display=(rolle==="inhaber")?"inline-block":"none";
   if(rolle!=="inhaber"){var kb=$("keybar");if(kb)kb.style.display="none"}
-  document.body.classList.toggle("ro-pruefer",rolle==="pruefer");
+  document.body.classList.toggle("ro-pruefer",rolle==="pruefer"||rolle==="steuerberater");
+  var fb=$("festBtn");if(fb)fb.style.display=(rolle==="inhaber")?"inline-block":"none";
   var pc=$("protokollCard");if(pc)pc.style.display=(rolle==="inhaber"||rolle==="pruefer")?"block":"none";
 }
 
